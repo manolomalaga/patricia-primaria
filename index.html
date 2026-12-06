@@ -17,6 +17,7 @@ section{background:#fff;border-radius:14px;padding:1.2rem;margin:1.2rem 0;box-sh
 section h2{margin-top:0;color:var(--azul)}
 video{width:100%;max-height:80vh;background:#000;border-radius:10px}
 .nota{font-size:.88rem;color:#51606e;background:var(--claro);padding:.7rem 1rem;border-radius:10px}
+.item{background:#fff;border:1px solid #e3d5c7;border-radius:8px;padding:16px 18px;margin:0 0 16px}.item h2{font-size:1.1rem;margin:0 0 4px;color:var(--azul)}.meta{font-size:.82rem;color:#555B66;margin-bottom:8px}.item a{color:#B8530F;font-weight:600}.month{color:var(--azul);border-bottom:2px solid #E8742A;padding-bottom:4px;margin-top:20px;font-size:1.05rem}
 footer{text-align:center;font-size:.85rem;color:#51606e;padding:1rem}
 </style>
 </head>
@@ -27,6 +28,12 @@ footer{text-align:center;font-size:.85rem;color:#51606e;padding:1rem}
 </header>
 <main>
 <a class="btn" href="https://notebook.google.com/notebook/fa27bda1-6b2c-4a56-a549-60a289e91ae4" target="_blank" rel="noopener">Abrir el cuaderno «Patricia primaria» en NotebookLM</a>
+
+<section id="noticias-box">
+<h2>Noticias de enfermería (iDoctus)</h2>
+<p class="nota">Resumen propio de novedades de iDoctus y de las entidades que cita (derechos reservados). Material de apoyo formativo, no sustituye al protocolo oficial. Se actualiza con la web de noticias: <a href="https://manolomalaga.github.io/noticias-enfermeria-idoctus/" target="_blank" rel="noopener">abrir la web de noticias completa</a>.</p>
+<div id="noticias"><p>Cargando noticias...</p></div>
+</section>
 
 <section id="pie-diabetico">
 <h2>Pie diabético: visita de seguimiento y valoración</h2>
@@ -39,5 +46,11 @@ footer{text-align:center;font-size:.85rem;color:#51606e;padding:1rem}
 <p class="nota">Material de estudio personal. No sustituye a los protocolos oficiales. Las grabaciones usan un paciente ficticio.</p>
 </main>
 <footer>Patricia primaria</footer>
+<script>
+fetch("https://manolomalaga.github.io/noticias-enfermeria-idoctus/").then(function(r){return r.text()}).then(function(t){
+var d=new DOMParser().parseFromString(t,"text/html");var box=document.getElementById("noticias");box.innerHTML="";
+d.querySelectorAll(".month,.item").forEach(function(e){box.appendChild(document.importNode(e,true))});
+}).catch(function(){document.getElementById("noticias").innerHTML='<p>No se pudieron cargar. Ábrelas en la <a href="https://manolomalaga.github.io/noticias-enfermeria-idoctus/">web de noticias</a>.</p>'});
+</script>
 </body>
 </html>
