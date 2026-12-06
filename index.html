@@ -18,6 +18,7 @@ section h2{margin-top:0;color:var(--azul)}
 video{width:100%;max-height:80vh;background:#000;border-radius:10px}
 .nota{font-size:.88rem;color:#51606e;background:var(--claro);padding:.7rem 1rem;border-radius:10px}
 .item{background:#fff;border:1px solid #e3d5c7;border-radius:8px;padding:16px 18px;margin:0 0 16px}.item h2{font-size:1.1rem;margin:0 0 4px;color:var(--azul)}.meta{font-size:.82rem;color:#555B66;margin-bottom:8px}.item a{color:#B8530F;font-weight:600}.month{color:var(--azul);border-bottom:2px solid #E8742A;padding-bottom:4px;margin-top:20px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:10px}.card{background:#fff;border:1px solid #e3d5c7;border-radius:8px;overflow:hidden}.card img{width:100%;height:220px;object-fit:cover;object-position:top;display:block}.card div{padding:10px}.card a{color:var(--azul);font-weight:600;text-decoration:none}.src{font-size:.78rem;color:#555B66;font-weight:400}
 footer{text-align:center;font-size:.85rem;color:#51606e;padding:1rem}
 </style>
 </head>
@@ -47,6 +48,9 @@ footer{text-align:center;font-size:.85rem;color:#51606e;padding:1rem}
 <p><a href="1-infografia-pie-diabetico.png" target="_blank" rel="noopener">Abrir a tamaño completo</a></p>
 <img src="1-infografia-pie-diabetico.png" alt="Infografía: visita de seguimiento del paciente diabético y valoración del pie diabético" style="width:100%;border-radius:10px">
 <!--INFO-DIRAYA-->
+<h3 style="margin-top:28px">Infografías de urgencias y emergencias (iDoctus)</h3>
+<p class="nota">Fuente: iDoctus (contenido de iDoctus y de las entidades que cita, con derechos reservados). Material de apoyo formativo, no sustituye el protocolo oficial. Contrasta siempre con el protocolo de tu servicio. Vienen de la web <a href="https://manolomalaga.github.io/infografia-enfermeria/" target="_blank" rel="noopener">Infografías de enfermería</a> y se actualizan con ella.</p>
+<div class="grid" id="infogrid"><p>Cargando infografías...</p></div>
 </section>
 
 <!--DIRAYA-->
@@ -59,6 +63,15 @@ fetch("https://manolomalaga.github.io/noticias-enfermeria-idoctus/").then(functi
 var d=new DOMParser().parseFromString(t,"text/html");var box=document.getElementById("noticias");box.innerHTML="";
 d.querySelectorAll(".month,.item").forEach(function(e){box.appendChild(document.importNode(e,true))});
 }).catch(function(){document.getElementById("noticias").innerHTML='<p>No se pudieron cargar. Ábrelas en la <a href="https://manolomalaga.github.io/noticias-enfermeria-idoctus/">web de noticias</a>.</p>'});
+</script>
+<script>
+(function(){var B="https://manolomalaga.github.io/infografia-enfermeria/";
+fetch(B).then(function(r){return r.text()}).then(function(t){
+var d=new DOMParser().parseFromString(t,"text/html");var g=document.getElementById("infogrid");g.innerHTML="";
+d.querySelectorAll("#p-inf .card").forEach(function(c){var n=document.importNode(c,true);
+n.querySelectorAll("a").forEach(function(a){a.setAttribute("href",B+a.getAttribute("href"));a.setAttribute("target","_blank");a.setAttribute("rel","noopener")});
+n.querySelectorAll("img").forEach(function(i){i.setAttribute("src",B+i.getAttribute("src"))});g.appendChild(n)});
+}).catch(function(){document.getElementById("infogrid").innerHTML='<p>No se pudieron cargar. Ábrelas en <a href="'+B+'">Infografías de enfermería</a>.</p>'});})();
 </script>
 </body>
 </html>
