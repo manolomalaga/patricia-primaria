@@ -20,6 +20,7 @@ video{width:100%;max-height:80vh;background:#000;border-radius:10px}
 .item{background:#fff;border:1px solid #e3d5c7;border-radius:8px;padding:16px 18px;margin:0 0 16px}.item h2{font-size:1.1rem;margin:0 0 4px;color:var(--azul)}.meta{font-size:.82rem;color:#555B66;margin-bottom:8px}.item a{color:#B8530F;font-weight:600}.month{color:var(--azul);border-bottom:2px solid #E8742A;padding-bottom:4px;margin-top:20px;font-size:1.05rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:10px}.card{background:#fff;border:1px solid #e3d5c7;border-radius:8px;overflow:hidden}.card img{width:100%;height:220px;object-fit:cover;object-position:top;display:block}.card div{padding:10px}.card a{color:var(--azul);font-weight:600;text-decoration:none}.src{font-size:.78rem;color:#555B66;font-weight:400}
 footer{text-align:center;font-size:.85rem;color:#51606e;padding:1rem}
+.tabs{display:flex;gap:8px;margin:1.2rem 0 0}.tabs button{flex:1;padding:.8rem .5rem;border:0;border-radius:12px 12px 0 0;background:var(--claro);color:var(--azul);font-weight:700;font-size:1rem;cursor:pointer}.tabs button[aria-selected=true]{background:var(--azul);color:#fff}.panel[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -28,13 +29,13 @@ footer{text-align:center;font-size:.85rem;color:#51606e;padding:1rem}
 <p>Material de repaso de Atención Primaria</p>
 </header>
 <main>
+<nav class="tabs" role="tablist">
+<button role="tab" id="t-videos" aria-controls="p-videos" aria-selected="true" data-p="p-videos">Vídeos</button>
+<button role="tab" id="t-infografias" aria-controls="p-infografias" aria-selected="false" data-p="p-infografias">Infografías</button>
+<button role="tab" id="t-noticias" aria-controls="p-noticias" aria-selected="false" data-p="p-noticias">Noticias</button>
+</nav>
+<div class="panel" id="p-videos" role="tabpanel">
 <a class="btn" href="https://notebook.google.com/notebook/fa27bda1-6b2c-4a56-a549-60a289e91ae4" target="_blank" rel="noopener">Abrir el cuaderno «Patricia primaria» en NotebookLM</a>
-
-<section id="noticias-box">
-<h2>Noticias de enfermería (iDoctus)</h2>
-<p class="nota">Resumen propio de novedades de iDoctus y de las entidades que cita (derechos reservados). Material de apoyo formativo, no sustituye al protocolo oficial. Se actualiza con la web de noticias: <a href="https://manolomalaga.github.io/noticias-enfermeria-idoctus/" target="_blank" rel="noopener">abrir la web de noticias completa</a>.</p>
-<div id="noticias"><p>Cargando noticias...</p></div>
-</section>
 
 <section id="diraya">
 <h2>Diraya para nuevos compañeros</h2>
@@ -68,6 +69,8 @@ footer{text-align:center;font-size:.85rem;color:#51606e;padding:1rem}
 <video controls preload="metadata" playsinline src="9-diraya-modulo-8.mp4"></video>
 </section>
 
+</div>
+<div class="panel" id="p-infografias" role="tabpanel" hidden>
 <section id="infografias">
 <h2>Infografías</h2>
 <h3>Pie diabético: visita de seguimiento y valoración</h3>
@@ -82,6 +85,16 @@ footer{text-align:center;font-size:.85rem;color:#51606e;padding:1rem}
 <p class="nota">Fuente: iDoctus (contenido de iDoctus y de las entidades que cita, con derechos reservados). Material de apoyo formativo, no sustituye el protocolo oficial. Contrasta siempre con el protocolo de tu servicio. Vienen de la web <a href="https://manolomalaga.github.io/infografia-enfermeria/" target="_blank" rel="noopener">Infografías de enfermería</a> y se actualizan con ella.</p>
 <div class="grid" id="infogrid"><p>Cargando infografías...</p></div>
 </section>
+
+</div>
+<div class="panel" id="p-noticias" role="tabpanel" hidden>
+<section id="noticias-box">
+<h2>Noticias de enfermería (iDoctus)</h2>
+<p class="nota">Resumen propio de novedades de iDoctus y de las entidades que cita (derechos reservados). Material de apoyo formativo, no sustituye al protocolo oficial. Se actualiza con la web de noticias: <a href="https://manolomalaga.github.io/noticias-enfermeria-idoctus/" target="_blank" rel="noopener">abrir la web de noticias completa</a>.</p>
+<div id="noticias"><p>Cargando noticias...</p></div>
+</section>
+
+</div>
 
 <p class="nota">Material de estudio personal. No sustituye a los protocolos oficiales. Las grabaciones usan un paciente ficticio.</p>
 </main>
@@ -100,6 +113,11 @@ d.querySelectorAll("#p-inf .card").forEach(function(c){var n=document.importNode
 n.querySelectorAll("a").forEach(function(a){a.setAttribute("href",B+a.getAttribute("href"));a.setAttribute("target","_blank");a.setAttribute("rel","noopener")});
 n.querySelectorAll("img").forEach(function(i){i.setAttribute("src",B+i.getAttribute("src"))});g.appendChild(n)});
 }).catch(function(){document.getElementById("infogrid").innerHTML='<p>No se pudieron cargar. Ábrelas en <a href="'+B+'">Infografías de enfermería</a>.</p>'});})();
+</script>
+<script>
+(function(){var bs=document.querySelectorAll(".tabs button");function show(id){bs.forEach(function(b){var on=b.dataset.p===id;b.setAttribute("aria-selected",on);document.getElementById(b.dataset.p).hidden=!on;if(on&&history.replaceState)history.replaceState(null,"","#"+b.id.slice(2))})}
+bs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.p)})});
+var m={videos:"p-videos",infografias:"p-infografias",noticias:"p-noticias"}[location.hash.slice(1)];if(m)show(m);})();
 </script>
 </body>
 </html>
